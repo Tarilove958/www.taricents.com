@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taricents – About</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">T</span><span class="logo-text">Taricents</span></a>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="primary-menu">☰</button>
+        <ul id="primary-menu" class="menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="openCart" class="btn icon-btn" aria-label="Open cart">
+          <span class="icon">🛒</span>
+          <span id="cartCount" class="badge">0</span>
+        </button>
+        <a href="checkout.html" class="btn primary small">Checkout</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <header class="section-head">
+        <h2>About Taricents</h2>
+        <p>Crafting memorable scents with balance, longevity, and quiet confidence.</p>
+      </header>
+
+      <section class="card" style="display:grid; grid-template-columns:1.4fr .6fr; gap:16px; align-items:center">
+        <div>
+          <h3 style="margin-top:0">Our Story</h3>
+          <p>Taricents creates refined scents with balance and longevity—crafted to leave a quiet, memorable impression.</p>
+          <p style="margin:8px 0 0">We work with premium essences and careful maceration to deliver depth and a polished trail.</p>
+        </div>
+        <figure style="margin:0">
+          <img src="people.jpeg" alt="Elegant perfume bottle" style="width:100%; max-height:300px; object-fit:cover; border-radius:12px">
+        </figure>
+      </section>
+
+      <section class="about-grid" style="margin-top:16px">
+        <div class="about-card">
+          <h3>Philosophy</h3>
+          <p>Versatile, mature compositions designed for everyday elegance.</p>
+        </div>
+        <div class="about-card">
+          <h3>Craft & Quality</h3>
+          <p>Premium ingredients. Precise blending. Lasting presence.</p>
+        </div>
+        <div class="about-card">
+          <h3>Location</h3>
+          <p>Biogbolo, Bayelsa State</p>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:16px; display:grid; gap:10px">
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn primary" href="menu.html">Explore Menu</a>
+          <a class="btn" href="contact.html">Contact Us</a>
+        </div>
+        <div style="display:flex; gap:20px; flex-wrap:wrap; color:var(--muted)">
+          <div><strong>Hours:</strong> Mon–Sat 9am–6pm</div>
+          <div><strong>Location:</strong> Biogbolo, Bayelsa State</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo small"><span class="logo-mark">T</span><span class="logo-text">Taricents</span></div>
+        <p>Biogbolo, Bayelsa State • Refined fragrances for discerning tastes.</p>
+      </div>
+      <div class="footer-links">
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="checkout.html">Checkout</a>
+      </div>
+      <div class="footer-legal">
+        <p>© <span id="year"></span> Taricents. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true" aria-labelledby="cartTitle" role="dialog">
+    <div class="cart-header">
+      <h2 id="cartTitle">Your Cart</h2>
+      <button id="closeCart" class="icon-btn" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: ₦<span id="cartTotal">0</span></div>
+      <a href="checkout.html" class="btn primary full">Proceed to Checkout</a>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay" hidden></div>
+
+  <script src="main.js"></script>
+</body>
+</html>

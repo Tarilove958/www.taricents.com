@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taricents – Perfumes</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Taricents home">
+        <span class="logo-mark">T</span>
+        <span class="logo-text">Taricents</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="primary-menu">☰</button>
+        <ul id="primary-menu" class="menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="openCart" class="btn icon-btn" aria-label="Open cart">
+          <span class="icon">🛒</span>
+          <span id="cartCount" class="badge">0</span>
+        </button>
+        <a href="checkout.html" class="btn primary small">Checkout</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Signature Scents for Every Story</h1>
+          <p>Discover refined, long‑lasting perfumes crafted to make an impression. Curated collections for men, women, and unisex preferences.</p>
+          <div class="hero-cta">
+            <a href="menu.html" class="btn primary large">Shop Now</a>
+            <a href="menu.html" class="btn ghost large">Explore Collections</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="collections" class="section container">
+      <header class="section-head">
+        <h2>Featured Collections</h2>
+        <p>Timeless blends, modern craftsmanship.</p>
+      </header>
+      <div class="collections-grid">
+        <article class="card clickable" data-filter="Men">
+          <h3>For Him</h3>
+          <p>Bold, charismatic, and enduring notes.</p>
+          <span class="chip">Men</span>
+        </article>
+        <article class="card clickable" data-filter="Women">
+          <h3>For Her</h3>
+          <p>Elegant florals with captivating trails.</p>
+          <span class="chip">Women</span>
+        </article>
+        <article class="card clickable" data-filter="Unisex">
+          <h3>Unisex</h3>
+          <p>Versatile blends that transcend labels.</p>
+          <span class="chip">Unisex</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="shop" class="section container">
+      <header class="section-head">
+        <h2>Shop Perfumes</h2>
+        <p>Filter by type, notes, and price. Click a card to view details; add to cart instantly.</p>
+      </header>
+
+      <div class="shop-layout">
+        <aside class="filters" aria-label="Filters">
+          <details open>
+            <summary>Type</summary>
+            <div class="filter-group">
+              <label><input type="radio" name="type" value="All" checked> All</label>
+              <label><input type="radio" name="type" value="Men"> Men</label>
+              <label><input type="radio" name="type" value="Women"> Women</label>
+              <label><input type="radio" name="type" value="Unisex"> Unisex</label>
+            </div>
+          </details>
+          <details>
+            <summary>Notes</summary>
+            <div class="filter-group">
+              <label><input type="checkbox" name="note" value="Citrus"> Citrus</label>
+              <label><input type="checkbox" name="note" value="Floral"> Floral</label>
+              <label><input type="checkbox" name="note" value="Woody"> Woody</label>
+              <label><input type="checkbox" name="note" value="Spice"> Spice</label>
+              <label><input type="checkbox" name="note" value="Vanilla"> Vanilla</label>
+            </div>
+          </details>
+          <details>
+            <summary>Price</summary>
+            <div class="filter-group">
+              <input id="priceRange" type="range" min="2000" max="20000" step="500" value="20000" />
+              <div class="price-output">Up to ₦<span id="priceValue">20000</span></div>
+            </div>
+          </details>
+          <button id="clearFilters" class="btn ghost full">Clear Filters</button>
+        </aside>
+
+        <div class="products" id="productGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+
+    <section id="contact" class="section container">
+      <header class="section-head">
+        <h2>Contact</h2>
+        <p>Have a question about notes or longevity? Send us a message.</p>
+      </header>
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="grid">
+          <label>Full Name<input name="name" required placeholder="Jane Doe" /></label>
+          <label>Email<input name="email" type="email" required placeholder="jane@example.com" /></label>
+        </div>
+        <label>Message<textarea name="message" required placeholder="I’m looking for..." rows="4"></textarea></label>
+        <button class="btn primary" type="submit">Send Message</button>
+        <p id="contactStatus" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo small"><span class="logo-mark">T</span><span class="logo-text">Taricents</span></div>
+        <p>Biogbolo, Bayelsa State • Refined fragrances for discerning tastes.</p>
+      </div>
+      <div class="footer-links">
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="checkout.html">Checkout</a>
+      </div>
+      <div class="footer-legal">
+        <p>© <span id="year"></span> Taricents. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true" aria-labelledby="cartTitle" role="dialog">
+    <div class="cart-header">
+      <h2 id="cartTitle">Your Cart</h2>
+      <button id="closeCart" class="icon-btn" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: ₦<span id="cartTotal">0</span></div>
+      <a href="checkout.html" class="btn primary full">Proceed to Checkout</a>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay" hidden></div>
+
+  <script src="main.js"></script>
+</body>
+</html>

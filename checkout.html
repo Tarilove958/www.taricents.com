@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taricents – Checkout</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">T</span><span class="logo-text">Taricents</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#shop" class="btn ghost small">Back to Shop</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="display:grid; grid-template-columns:1fr 1fr; gap:18px">
+      <section>
+        <header class="section-head">
+          <h2>Order Summary</h2>
+          <p>Your selected perfumes</p>
+        </header>
+        <div id="summary" class="card" style="display:grid; gap:10px"></div>
+      </section>
+      <section>
+        <header class="section-head">
+          <h2>Payment</h2>
+          <p>Secure payment via Flutterwave. Supports card and bank transfer.</p>
+        </header>
+        <form id="payForm" class="contact-form" novalidate>
+          <label>Full Name<input required placeholder="Jane Doe" name="name"></label>
+          <label>Email<input type="email" required placeholder="jane@example.com" name="email"></label>
+          <label>Phone Number<input type="tel" required placeholder="0801 234 5678" name="phone"></label>
+
+          <div class="cart-total">Grand Total: ₦<span id="total">0</span></div>
+          <button id="payBtn" class="btn primary" type="submit">Pay with Flutterwave</button>
+          <p id="payStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo small"><span class="logo-mark">T</span><span class="logo-text">Taricents</span></div>
+        <p>Biogbolo, Bayelsa State • Refined fragrances for discerning tastes.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <script src="main.js"></script>
+  <script src="https://checkout.flutterwave.com/v3.js"></script>
+  <script>
+    const $ = (s, r=document)=>r.querySelector(s); const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+    function getCart(){ try{ return JSON.parse(localStorage.getItem('taricents_cart')||'[]'); }catch{ return [] } }
+    function products(){ return (window.__taricents && window.__taricents.products()) || [] }
+    function fmt(n){
+      const amount = Number(n)||0;
+      return `₦${amount.toLocaleString('en-NG')}`;
+    }
+    function lines(){
+      const cart = getCart();
+      const prods = products();
+      return cart.map(i=>{
+        const prod = prods.find(p=>p.id===i.id);
+        if(!prod) return null;
+        const price = Number(prod.price)||0;
+        const qty = Math.max(1, Number(i.qty)||0);
+        return { ...prod, price, qty };
+      }).filter(Boolean)
+    }
+    function total(){ return lines().reduce((s,l)=> s + (Number(l.price)||0)*(Number(l.qty)||0), 0) }
+
+    function render(){
+      const s = $('#summary');
+      const ls = lines();
+      if(!ls.length){ s.innerHTML = '<div class="card">Your cart is empty. <a href="menu.html" class="btn small" style="margin-left:8px">Menu</a></div>'; $('#total').textContent='0'; return; }
+      const rows = ls.map(l=>`<div class="cart-row"><img src="${l.img}" alt="${l.title}"><div><div class="title">${l.title}</div><div class="muted">${fmt(l.price)} × ${l.qty}</div></div><div class="price">${fmt(l.price*l.qty)}</div></div>`).join('');
+      const sub = total();
+      const shipping = 0;
+      const tax = 0;
+      const grand = sub + shipping + tax;
+      s.innerHTML = rows + `
+        <div class="card" style="padding:12px; display:grid; gap:6px">
+          <div style="display:flex; justify-content:space-between"><span>Subtotal</span><strong>${fmt(sub)}</strong></div>
+          <div style="display:flex; justify-content:space-between"><span>Shipping</span><strong>${fmt(shipping)}</strong></div>
+          <div style="display:flex; justify-content:space-between"><span>Tax</span><strong>${fmt(tax)}</strong></div>
+          <div style="display:flex; justify-content:space-between; border-top:1px solid var(--stroke); padding-top:6px"><span>Grand Total</span><strong>${fmt(grand)}</strong></div>
+        </div>`;
+      // Keep this numeric for payment computation
+      $('#total').textContent = String(Math.round(grand));
+    }
+
+    $('#payForm')?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const status = $('#payStatus');
+      status.textContent = '';
+      const name = $('input[name="name"]').value.trim();
+      const email = $('input[name="email"]').value.trim();
+      const phone = $('input[name="phone"]').value.trim();
+      if(!name || !email || !phone){ status.textContent = 'Please fill in name, email, and phone.'; return; }
+      const amount = Number($('#total').textContent || '0');
+      if(!amount || amount <= 0){ status.textContent = 'Your cart is empty.'; return; }
+
+      const txRef = `TAR-${Date.now()}`;
+      const FLW_PUBLIC_KEY = 'FLWPUBK_TEST_xxxxxxxxxxxxxxxxxxxxx'; // TODO: replace with your Flutterwave public key
+      FlutterwaveCheckout({
+        public_key: FLW_PUBLIC_KEY,
+        tx_ref: txRef,
+        amount: amount,
+        currency: 'NGN',
+        payment_options: 'card,banktransfer',
+        customer: { email, phonenumber: phone, name },
+        customizations: {
+          title: 'Taricents Order',
+          description: 'Perfume purchase',
+          logo: ''
+        },
+        callback: function (data) {
+          if(data.status === 'successful'){
+            localStorage.removeItem('taricents_cart');
+            status.textContent = 'Payment successful: ' + data.transaction_id;
+          } else {
+            status.textContent = 'Payment not completed.';
+          }
+        },
+        onclose: function() {
+          // modal closed
+        }
+      });
+    })
+
+    render();
+  </script>
+</body>
+</html>
